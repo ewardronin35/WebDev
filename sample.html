@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic Tag Identifier</title>
+    <style>
+        /* General Body Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        /* Control Panel Styles */
+        .control-panel {
+            background-color: #fff;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .control-panel h1 {
+            margin: 0 0 10px 0;
+            color: #0056b3;
+        }
+        .control-panel p {
+            margin: 0 0 15px 0;
+            color: #555;
+        }
+        .control-panel button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .control-panel button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        .control-panel button.active {
+            background-color: #28a745;
+            box-shadow: 0 0 10px rgba(40, 167, 69, 0.5);
+        }
+
+        /* Main Content Wrapper */
+        .demo-wrapper {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        /* --- Semantic Element Demo Styles --- */
+        /* Default state for all semantic elements */
+        header, nav, main, section, article, aside, footer {
+            border: 2px dashed #ccc;
+            padding: 15px;
+            margin: 15px 0;
+            position: relative;
+            transition: all 0.4s ease-in-out;
+            border-radius: 8px;
+        }
+
+        /* Before pseudo-element to show the tag name */
+        header::before, nav::before, main::before, section::before, article::before, aside::before, footer::before {
+            content: '<' attr(data-tag) '>';
+            position: absolute;
+            top: -12px;
+            left: 10px;
+            background-color: #6c757d;
+            color: white;
+            padding: 3px 8px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* Highlight styles for when a tag is identified */
+        .highlight {
+            border-style: solid;
+            border-width: 3px;
+            transform: scale(1.02);
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+        header.highlight { border-color: #dc3545; background-color: #f8d7da;}
+        header.highlight::before { background-color: #dc3545; }
+
+        nav.highlight { border-color: #ffc107; background-color: #fff3cd;}
+        nav.highlight::before { background-color: #ffc107; }
+
+        main.highlight { border-color: #28a745; background-color: #d4edda;}
+        main.highlight::before { background-color: #28a745; }
+
+        section.highlight { border-color: #17a2b8; background-color: #d1ecf1;}
+        section.highlight::before { background-color: #17a2b8; }
+
+        article.highlight { border-color: #6f42c1; background-color: #e2d9f3;}
+        article.highlight::before { background-color: #6f42c1; }
+
+        aside.highlight { border-color: #fd7e14; background-color: #ffe8d1;}
+        aside.highlight::before { background-color: #fd7e14; }
+
+        footer.highlight { border-color: #343a40; background-color: #d6d8db;}
+        footer.highlight::before { background-color: #343a40; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Control Panel at the top -->
+    <div class="control-panel">
+        <h1>Semantic Tag Identifier</h1>
+        <p>Click the buttons below to highlight the corresponding semantic elements on the page.</p>
+        <div>
+            <button id="btn-header" onclick="toggleHighlight('header')">&lt;header&gt;</button>
+            <button id="btn-nav" onclick="toggleHighlight('nav')">&lt;nav&gt;</button>
+            <button id="btn-main" onclick="toggleHighlight('main')">&lt;main&gt;</button>
+            <button id="btn-section" onclick="toggleHighlight('section')">&lt;section&gt;</button>
+            <button id="btn-article" onclick="toggleHighlight('article')">&lt;article&gt;</button>
+            <button id="btn-aside" onclick="toggleHighlight('aside')">&lt;aside&gt;</button>
+            <button id="btn-footer" onclick="toggleHighlight('footer')">&lt;footer&gt;</button>
+            <button id="btn-all" onclick="toggleHighlight('all')">Toggle All</button>
+        </div>
+    </div>
+
+    <!-- The demonstration webpage structure -->
+    <div class="demo-wrapper">
+
+        <!-- HEADER: Contains the main title and navigation -->
+        <header data-tag="header">
+            <h2>Website Title</h2>
+            <p>A tagline for the website.</p>
+            
+            <!-- NAV: Main navigation links -->
+            <nav data-tag="nav">
+                <h3>Navigation</h3>
+                <ul>
+                    <li>Home</li>
+                    <li>About</li>
+                    <li>Contact</li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- MAIN: The primary content of the page -->
+        <main data-tag="main">
+            <h2>Main Content Area</h2>
+            
+            <!-- SECTION: A thematic grouping of content -->
+            <section data-tag="section">
+                <h3>News Section</h3>
+                <!-- ARTICLE: A self-contained piece of content -->
+                <article data-tag="article">
+                    <h4>First News Article</h4>
+                    <p>This is the first news article. It is self-contained and could be syndicated elsewhere.</p>
+                </article>
+                <article data-tag="article">
+                    <h4>Second News Article</h4>
+                    <p>This is the second news article, also self-contained.</p>
+                </article>
+            </section>
+            
+            <!-- ASIDE: Tangentially related content, like a sidebar -->
+            <aside data-tag="aside">
+                <h3>Related Links</h3>
+                <p>This content is related to the main content but could be considered separate, like an advertisement or a list of links.</p>
+            </aside>
+        </main>
+
+        <!-- FOOTER: Contains copyright, contact info, etc. -->
+        <footer data-tag="footer">
+            <p>&copy; 2025 Semantic Web Inc. All rights reserved.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        /**
+         * Toggles the 'highlight' class on specified semantic elements.
+         * @param {string} tagName - The name of the tag to highlight (e.g., 'header', 'nav', or 'all').
+         */
+        function toggleHighlight(tagName) {
+            // If 'all' is selected, find all semantic tags defined in our list.
+            const allTags = ['header', 'nav', 'main', 'section', 'article', 'aside', 'footer'];
+            const tagsToToggle = (tagName === 'all') ? allTags : [tagName];
+
+            // Loop through the selected tag(s)
+            tagsToToggle.forEach(tag => {
+                // Find all elements with that tag name
+                const elements = document.querySelectorAll(tag);
+                const button = document.getElementById(`btn-${tag}`);
+
+                // Add or remove the 'highlight' class for each element
+                elements.forEach(element => {
+                    element.classList.toggle('highlight');
+                });
+                
+                // Also toggle the 'active' class on the corresponding button
+                if (button) {
+                    button.classList.toggle('active');
+                }
+            });
+
+            // Special handling for the 'Toggle All' button
+            const allButton = document.getElementById('btn-all');
+            if (tagName === 'all') {
+                allButton.classList.toggle('active');
+            }
+        }
+    </script>
+
+</body>
+</html>

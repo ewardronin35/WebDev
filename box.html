@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Big Box Divided into 4</title>
+  <style>
+    .outer-box {
+      width: 200px;
+      height: 200px;
+      border: 2px solid black;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .inner-box {
+      border: 1px solid black;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="outer-box">
+    <div class="inner-box"></div>
+    <div class="inner-box"></div>
+    <div class="inner-box"></div>
+    <div class="inner-box"></div>
+  </div>
+
+</body>
+</html>

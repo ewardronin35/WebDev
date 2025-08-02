@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Basic HTML</title>
+</head>
+<body>
+
+    <h1>Create Your Account</h1>
+    <p>Fill out the form to get started.</p>
+
+    <hr>
+
+    <!-- Registration Form -->
+    <form action="login.html">
+        
+        <!-- Email and Password -->
+        <div>
+            <label for="email">Email Address</label><br>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <br>
+        <div>
+            <label for="password">Password</label><br>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <br>
+        
+        <!-- Contact and Web Info -->
+        <div>
+            <label for="tel">Phone Number</label><br>
+            <input type="tel" id="tel" name="tel" placeholder="(123) 456-7890">
+        </div>
+        <br>
+        <div>
+            <label for="url">Website/Portfolio</label><br>
+            <input type="url" id="url" name="url" placeholder="https://example.com">
+        </div>
+        <br>
+        
+        <!-- Search and Number Inputs -->
+        <div>
+            <label for="search">Search for a skill</label><br>
+            <input type="search" id="search" name="search" placeholder="e.g., 'HTML5'">
+        </div>
+        <br>
+        <div>
+            <label for="experience">Years of Experience (0-50)</label><br>
+            <input type="number" id="experience" name="experience" min="0" max="50" step="1" value="1">
+        </div>
+        <br>
+        
+        <!-- Date and Time Inputs -->
+        <div>
+            <label for="date">Date of Birth</label><br>
+            <input type="date" id="date" name="date">
+        </div>
+        <br>
+        <div>
+            <label for="time">Preferred Contact Time</label><br>
+            <input type="time" id="time" name="time">
+        </div>
+        <br>
+        <div>
+            <label for="datetime-local">Exact Registration Time</label><br>
+            <input type="datetime-local" id="datetime-local" name="datetime-local">
+        </div>
+        <br>
+
+        <!-- Color and Range Inputs -->
+        <div>
+            <label for="color">Favorite Color</label><br>
+            <input type="color" id="color" name="color" value="#4f46e5">
+        </div>
+        <br>
+        <div>
+            <label for="satisfaction">Skill Confidence</label><br>
+            <input type="range" id="satisfaction" name="satisfaction" min="0" max="100" value="75">
+        </div>
+        <br>
+
+        <!-- Form Actions -->
+        <div>
+            <button type="submit">Create Account</button>
+        </div>
+        <br>
+        
+    </form>
+    
+    <hr>
+    
+    <p>
+        Already have an account? <a href="login.html">Login</a>
+    </p>
+
+</body>
+</html>

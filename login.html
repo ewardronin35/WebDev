@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Basic HTML</title>
+</head>
+<body>
+
+    <h1>Welcome Back!</h1>
+    <p>Please sign in to continue.</p>
+
+    <hr>
+
+    <!-- The "method" attribute has been removed. The form will now navigate to the dashboard page on submit. -->
+    <form action="dashboard-basic.html">
+        <div>
+            <label for="email">Email Address</label><br>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <br>
+        <div>
+            <label for="password">Password</label><br>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <br>
+        <div>
+            <button type="submit">Login</button>
+        </div>
+    </form>
+    
+    <hr>
+    
+    <p>
+        Don't have an account? 
+        <a href="register-basic.html">
+            Register here
+        </a>
+    </p>
+
+</body>
+</html>
